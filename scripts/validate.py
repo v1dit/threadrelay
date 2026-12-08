@@ -41,6 +41,16 @@ def validate(root: Path) -> list[str]:
             errors.append("skill: wrong name")
         if not fields.get("description"):
             errors.append("skill: description is required")
+    trigger = root / "global-agents-section.md"
+    try:
+        guidance = trigger.read_text()
+    except OSError as exc:
+        errors.append(f"global trigger: {exc}")
+    else:
+        if guidance.count("<!-- codex-context-handoff:start -->") != 1 or guidance.count("<!-- codex-context-handoff:end -->") != 1:
+            errors.append("global trigger: expected one marked section")
+        if SKILL not in guidance:
+            errors.append("global trigger: skill name missing")
     return errors
 
 if __name__ == "__main__":

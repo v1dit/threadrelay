@@ -13,6 +13,7 @@ class ValidationTests(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.root = Path(self.tmp.name)
         shutil.copy2(SOURCE / "plugin.json", self.root / "plugin.json")
+        shutil.copy2(SOURCE / "global-agents-section.md", self.root / "global-agents-section.md")
         target = self.root / "skills" / "codex-chat-handoff"
         target.mkdir(parents=True)
         shutil.copy2(SOURCE / "skills" / "codex-chat-handoff" / "SKILL.md", target / "SKILL.md")
@@ -29,6 +30,10 @@ class ValidationTests(unittest.TestCase):
         data["$schema"] = "invalid"
         path.write_text(json.dumps(data))
         self.assertIn("plugin.json: unsupported schema", validate(self.root))
+
+    def test_missing_global_trigger(self):
+        (self.root / "global-agents-section.md").unlink()
+        self.assertTrue(any(x.startswith("global trigger:") for x in validate(self.root)))
 
     def test_missing_skill_name(self):
         path = self.root / "skills" / "codex-chat-handoff" / "SKILL.md"
