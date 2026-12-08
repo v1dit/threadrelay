@@ -15,3 +15,15 @@ At a safe turn boundary, hand off when there is an unfinished objective and conc
 
 Use `mcp__codex_app__list_projects` to find the single saved **local Codex** project whose path equals the current project checkout. Use that exact `projectId` with `environment: {"type":"local"}`. Do not use `fork_thread`, because that carries the old history. Do not hand off a projectless chat, ChatGPT project, remote thread, or a Codex worktree chat when the local project checkout would differ from the current worktree. If the source project cannot be matched uniquely, stay in the current chat and explain the limitation.
 
+## Prepare the continuation prompt
+
+Write a concise, self-contained prompt that another agent can execute immediately. Include:
+
+- The user's active goal and the next concrete action.
+- Decisions, constraints, authorization, and success criteria that still matter.
+- Completed work with evidence, including relevant absolute file paths and test results.
+- Current blockers or uncertainties, and what to verify next.
+- A unique handoff marker in both the prompt and the new chat title.
+
+Separate verified facts from assumptions. Do not copy the full transcript, secrets, credentials, or irrelevant tool output. State that this is a fresh chat created under the user's standing authorization and that the destination agent should continue the task without asking for a new go-ahead. If a Codex Goal exists, convey its objective and status as text; do not claim the Goal object itself transferred.
+
