@@ -1,0 +1,21 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "codex-context-handoff",
+  "version": "0.1.3",
+  "description": "Carry active Codex project work into a fresh chat when context gets crowded.",
+  "author": {
+    "name": "Plugin owner"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "ThreadRelay",
+        "shortDescription": "Continue work in fresh chats",
+        "longDescription": "Carries the essentials of active Codex project work into a fresh chat when context pressure makes a handoff useful.",
+        "developerName": "Plugin owner",
+        "category": "Productivity",
+        "capabilities": []
+      }
+    }
+  }
+}
