@@ -9,3 +9,9 @@ The source package is skills-only. Its portable plugin identity remains codex-co
 Install the private plugin package. Add the section in global-agents-section.md to your global Codex AGENTS.md. The current owner has already done both. New chats load the global instruction and can find the skill.
 
 The plugin contains plugin.json and skills/codex-chat-handoff/SKILL.md. Run python3 scripts/package.py to build an update archive after editing.
+
+## Behavior
+
+During an active turn, the agent checks for concrete context pressure. For an unfinished task in a saved local project, it prepares a brief with the goal, decisions, files, results, blockers, and next action. It then creates one fresh chat in that same project. The destination begins from the brief.
+
+An explicit handoff request can also start this flow in a short chat. The source stays available for reference.
